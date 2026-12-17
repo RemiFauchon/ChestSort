@@ -1,7 +1,6 @@
 package smartsort.blockentity;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
@@ -12,8 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-
-import smartsort.SmartSort;
+import smartsort.block.SortingPipeBlock;
 import smartsort.registry.ModBlockEntities;
 
 public class SortingChestBlockEntity extends ChestBlockEntity {
@@ -30,15 +28,49 @@ public class SortingChestBlockEntity extends ChestBlockEntity {
         be.trySort(level, pos);
     }
 
-    private List<Container> findNeighborChests(Level level, BlockPos pos) {
-        List<Container> result = new ArrayList<>();
+//    private List<Container> findNeighborChests(Level level, BlockPos pos) {
+//        List<Container> result = new ArrayList<>();
+//        for (Direction dir : Direction.values()) {
+//            BlockEntity neighbor = level.getBlockEntity(pos.relative(dir));
+//            if (neighbor instanceof ChestBlockEntity chest
+//                    && !(neighbor instanceof SortingChestBlockEntity)) {
+//                result.add(chest);
+//            }
+//        }
+//        return result;
+//    }
+
+    private void exploreNeighbors(Level level, BlockPos pos, Queue<BlockPos> queue, Set<BlockPos> visited, List<Container> result ) {
         for (Direction dir : Direction.values()) {
-            BlockEntity neighbor = level.getBlockEntity(pos.relative(dir));
-            if (neighbor instanceof ChestBlockEntity chest
-                    && !(neighbor instanceof SortingChestBlockEntity)) {
-                result.add(chest);
+            BlockPos neighborPos = pos.relative(dir);
+
+            if(!visited.add(neighborPos)) continue;
+
+            if (level.getBlockState(neighborPos).getBlock() instanceof SortingPipeBlock) {
+                queue.add(neighborPos);
+            }
+            else{
+                BlockEntity be = level.getBlockEntity(neighborPos);
+                if (be instanceof ChestBlockEntity chest && !(be instanceof SortingChestBlockEntity)) {
+                    result.add(chest);
+                }
             }
         }
+    }
+
+    private List<Container> findNetworkChests(Level level, BlockPos start) {
+        List<Container> result = new ArrayList<>();
+        Queue<BlockPos> queue = new ArrayDeque<>();
+        Set<BlockPos> visited = new HashSet<>();
+
+        visited.add(start);
+        exploreNeighbors(level, start, queue, visited, result);
+
+        while(!queue.isEmpty()) {
+            BlockPos current = queue.poll();
+            exploreNeighbors(level, current, queue, visited, result);
+        }
+
         return result;
     }
 
@@ -75,7 +107,7 @@ public class SortingChestBlockEntity extends ChestBlockEntity {
     }
 
     private void trySort(Level level, BlockPos pos) {
-        List<Container> chests = findNeighborChests(level, pos);
+        List<Container> chests = findNetworkChests(level, pos);
         for (int slot = 0; slot < getContainerSize(); slot++) {
             ItemStack stack = getItem(slot);
             if (stack.isEmpty()) continue;
@@ -83,6 +115,7 @@ public class SortingChestBlockEntity extends ChestBlockEntity {
             for (Container chest : chests) {
                 if (containsItem(chest, stack)) {
                     insertInto(chest, stack);
+                    chest.setChanged();
                     ((BlockEntity) chest).setChanged();
                     if (stack.isEmpty()) break;
                 }

@@ -23,6 +23,18 @@ public class ModItems {
             )
     );
 
+    private static final ResourceKey<Item> SORTING_PIPE_KEY =
+            ResourceKey.create(Registries.ITEM, SmartSort.id("sorting_pipe"));
+
+    public static final Item SORTING_PIPE = Registry.register(
+            BuiltInRegistries.ITEM,
+            SORTING_PIPE_KEY,
+            new BlockItem(
+                    ModBlocks.SORTING_PIPE,
+                    new Item.Properties().setId(SORTING_PIPE_KEY).useBlockDescriptionPrefix()
+            )
+    );
+
     public static void register() {
         SmartSort.LOGGER.info("Registering items for " + SmartSort.MOD_ID);
     }

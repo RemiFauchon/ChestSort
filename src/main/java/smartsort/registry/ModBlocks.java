@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 
 import smartsort.SmartSort;
 import smartsort.block.SortingChestBlock;
+import smartsort.block.SortingPipeBlock;
 
 public class ModBlocks {
 
@@ -26,6 +27,17 @@ public class ModBlocks {
                     SoundEvents.CHEST_OPEN,
                     SoundEvents.CHEST_CLOSE,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.CHEST).setId(SORTING_CHEST_KEY)
+            )
+    );
+
+    private static final ResourceKey<Block> SORTING_PIPE_KEY =
+            ResourceKey.create(Registries.BLOCK, SmartSort.id("sorting_pipe"));
+
+    public static final Block SORTING_PIPE = Registry.register(
+            BuiltInRegistries.BLOCK,
+            SORTING_PIPE_KEY,
+            new SortingPipeBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(SORTING_PIPE_KEY)
             )
     );
 

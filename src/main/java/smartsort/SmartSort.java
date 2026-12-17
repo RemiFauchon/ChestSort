@@ -29,6 +29,9 @@ public class SmartSort implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 				.register(entries -> entries.accept(ModItems.SORTING_CHEST));
 
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+				.register(entries -> entries.accept(ModBlocks.SORTING_PIPE));
+
 		LOGGER.info("Hello Fabric world!");
 	}
 

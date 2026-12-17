@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "smartsort:block/sorting_pipe" }
+  }
+}
