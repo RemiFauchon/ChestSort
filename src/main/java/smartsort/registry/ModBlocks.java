@@ -37,7 +37,7 @@ public class ModBlocks {
             BuiltInRegistries.BLOCK,
             SORTING_PIPE_KEY,
             new SortingPipeBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).setId(SORTING_PIPE_KEY)
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().setId(SORTING_PIPE_KEY)
             )
     );
 

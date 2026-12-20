@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "smartsort:block/sorting_pipe"
+    "model": "smartsort:item/sorting_pipe_item"
   }
 }
